@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StyleMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        👔 StyleMatch AI
+
+    </div>
+
+    <ul>
+
+        <li><a href="#">Home</a></li>
+
+        <li><a href="#features">Features</a></li>
+
+        <li><a href="#about">About</a></li>
+
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Smart Shirt Matching Recommendation System
+
+        </h1>
+
+        <p>
+
+            Upload your shirt image and StyleMatch AI will detect
+            the shirt color and recommend matching pants,
+            shoes, belts and watches with shopping links
+            for Flipkart, Amazon and Myntra.
+
+        </p>
+
+    </div>
+
+    <div class="upload-card">
+
+        <form action="/upload"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <img id="preview"
+                 src=""
+                 alt="Preview Image">
+
+            <input type="file"
+                   id="shirt"
+                   name="shirt"
+                   accept=".jpg,.jpeg,.png"
+                   required>
+
+            <label for="shirt">
+
+                📷 Choose Shirt Image
+
+            </label>
+
+            <button type="submit">
+
+                Analyze Outfit
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="card">
+
+        <h2>🎨</h2>
+
+        <h3>Color Detection</h3>
+
+        <p>
+
+            Detects shirt color using OpenCV.
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>👖</h2>
+
+        <h3>Outfit Recommendation</h3>
+
+        <p>
+
+            Suggests matching pants, shoes,
+            belts and watches.
+
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🛒</h2>
+
+        <h3>Shopping Links</h3>
+
+        <p>
+
+            Buy recommended products from
+            Flipkart, Amazon or Myntra.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>
+
+        About StyleMatch AI
+
+    </h2>
+
+    <p>
+
+        StyleMatch AI is a Flask-based fashion recommendation
+        application that analyzes shirt color using computer vision
+        and recommends matching fashion accessories with direct
+        shopping links.
+
+    </p>
+
+</section>
+
+<footer>
+
+    © 2026 StyleMatch AI | Developed using Flask, OpenCV, HTML, CSS and JavaScript
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

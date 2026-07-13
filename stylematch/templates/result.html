@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>StyleMatch AI - Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.result-container{
+
+width:90%;
+max-width:1200px;
+margin:40px auto;
+
+}
+
+.result-header{
+
+text-align:center;
+margin-bottom:40px;
+
+}
+
+.result-header h1{
+
+font-size:45px;
+
+}
+
+.result-header h2{
+
+margin-top:20px;
+color:#38bdf8;
+
+}
+
+.upload-image{
+
+display:flex;
+justify-content:center;
+margin:30px;
+
+}
+
+.upload-image img{
+
+width:280px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+
+}
+
+.category{
+
+margin-top:50px;
+
+}
+
+.category h2{
+
+margin-bottom:25px;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.product{
+
+background:rgba(255,255,255,.12);
+
+padding:25px;
+
+border-radius:18px;
+
+backdrop-filter:blur(12px);
+
+}
+
+.product h3{
+
+margin-bottom:15px;
+
+}
+
+.buttons{
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+margin-top:20px;
+
+}
+
+.buttons a{
+
+text-decoration:none;
+
+}
+
+.buttons button{
+
+width:100%;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+<div class="result-header">
+
+<h1>StyleMatch AI</h1>
+
+<h2>Detected Shirt Color : {{ color }}</h2>
+
+</div>
+
+<div class="upload-image">
+
+<img
+src="{{ url_for('static', filename='uploads/' + image) }}">
+
+</div>
+
+<!-- Pants -->
+
+<div class="category">
+
+<h2>👖 Recommended Pants</h2>
+
+<div class="cards">
+
+{% for item in recommendations.pants %}
+
+<div class="product">
+
+<h3>{{ item.name }}</h3>
+
+<div class="buttons">
+
+<a href="{{ item.links.flipkart }}" target="_blank">
+
+<button>Buy on Flipkart</button>
+
+</a>
+
+<a href="{{ item.links.amazon }}" target="_blank">
+
+<button>Buy on Amazon</button>
+
+</a>
+
+<a href="{{ item.links.myntra }}" target="_blank">
+
+<button>Buy on Myntra</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Shoes -->
+
+<div class="category">
+
+<h2>👟 Recommended Shoes</h2>
+
+<div class="cards">
+
+{% for item in recommendations.shoes %}
+
+<div class="product">
+
+<h3>{{ item.name }}</h3>
+
+<div class="buttons">
+
+<a href="{{ item.links.flipkart }}" target="_blank">
+
+<button>Buy on Flipkart</button>
+
+</a>
+
+<a href="{{ item.links.amazon }}" target="_blank">
+
+<button>Buy on Amazon</button>
+
+</a>
+
+<a href="{{ item.links.myntra }}" target="_blank">
+
+<button>Buy on Myntra</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Belts -->
+
+<div class="category">
+
+<h2>👜 Recommended Belts</h2>
+
+<div class="cards">
+
+{% for item in recommendations.belts %}
+
+<div class="product">
+
+<h3>{{ item.name }}</h3>
+
+<div class="buttons">
+
+<a href="{{ item.links.flipkart }}" target="_blank">
+
+<button>Buy on Flipkart</button>
+
+</a>
+
+<a href="{{ item.links.amazon }}" target="_blank">
+
+<button>Buy on Amazon</button>
+
+</a>
+
+<a href="{{ item.links.myntra }}" target="_blank">
+
+<button>Buy on Myntra</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Watches -->
+
+<div class="category">
+
+<h2>⌚ Recommended Watches</h2>
+
+<div class="cards">
+
+{% for item in recommendations.watches %}
+
+<div class="product">
+
+<h3>{{ item.name }}</h3>
+
+<div class="buttons">
+
+<a href="{{ item.links.flipkart }}" target="_blank">
+
+<button>Buy on Flipkart</button>
+
+</a>
+
+<a href="{{ item.links.amazon }}" target="_blank">
+
+<button>Buy on Amazon</button>
+
+</a>
+
+<a href="{{ item.links.myntra }}" target="_blank">
+
+<button>Buy on Myntra</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
