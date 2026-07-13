@@ -1,5 +1,6 @@
 Flask
-Flask-Cors
-opencv-python
+gunicorn
+opencv-python-headless
 numpy
 Pillow
+Werkzeug
